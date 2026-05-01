@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCraft | Engenharia de Plataformas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* === VARIÁVEIS DE LUXO CORPORATIVO (LIGHT MODE PREMIUM) === */
+        :root {
+            --bg-page: #F8FAFC; /* Branco gelo quase cinza */
+            --surface-white: #FFFFFF;
+            --text-dark: #0F172A; /* Slate dark, mais elegante que preto puro */
+            --text-muted: #64748B;
+            --primary: #2563EB; /* Azul Royal Corporativo */
+            --primary-glow: rgba(37, 99, 235, 0.3);
+            --gradient-accent: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+            --whatsapp: #10B981;
+            
+            /* Efeitos de Vidro e Sombras Premium */
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 1);
+            --shadow-float: 0 20px 40px -5px rgba(15, 23, 42, 0.05);
+            --shadow-3d: 0 30px 60px -10px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.02);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === FUNDO FLUIDO (ESTILO STRIPE) === */
+        .mesh-background {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; pointer-events: none;
+            background-color: #F8FAFC;
+        }
+        .mesh-blob {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.6;
+            animation: float-blob 20s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 60vw; height: 60vw; background: #DBEAFE; } /* Azul claro */
+        .blob-2 { bottom: -20%; right: -10%; width: 50vw; height: 50vw; background: #E0E7FF; animation-delay: -5s; } /* Indigo claro */
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: #CCFBF1; opacity: 0.4; animation-duration: 25s; } /* Cyan claro */
+
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 80px) scale(1.1); }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 10; }
+
+        /* === NAVEGAÇÃO CLEAN === */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1100px;
+            background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.5); border-radius: 100px;
+            padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02); z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; color: var(--text-dark); }
+        .logo span { color: var(--primary); }
+        .nav-btn {
+            background: var(--text-dark); color: #fff; padding: 12px 28px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s;
+        }
+        .nav-btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 20px var(--primary-glow); }
+
+        /* === HERO SECTION === */
+        .hero { padding: 180px 0 100px; text-align: center; perspective: 1000px; }
+        .hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; color: var(--text-dark); }
+        .hero-gradient { background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--text-muted); max-width: 750px; margin: 0 auto 50px; font-weight: 400; }
+        
+        .hero-image-wrapper {
+            margin-top: 60px; position: relative; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto;
+            transform: rotateX(10deg); transform-style: preserve-3d; transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .hero:hover .hero-image-wrapper { transform: rotateX(0deg) translateY(-10px); }
+        
+        /* Dashboard Mockup (Visual) */
+        .dash-mockup {
+            background: var(--surface-white); border-radius: 24px; padding: 20px;
+            box-shadow: var(--shadow-3d); border: 1px solid rgba(0,0,0,0.05);
+            display: flex; gap: 20px;
+        }
+        .dash-sidebar { width: 200px; background: #F1F5F9; border-radius: 16px; height: 300px; padding: 20px; }
+        .dash-main { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .dash-header { height: 60px; background: #F1F5F9; border-radius: 16px; }
+        .dash-cards { display: flex; gap: 20px; }
+        .dash-card-mini { flex: 1; height: 100px; background: #F8FAFC; border-radius: 16px; border: 1px solid #E2E8F0; }
+
+        /* === BENTO GRID CORPORATIVO === */
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 100px 0; }
+        
+        .bento-card {
+            background: var(--surface-white); border-radius: 32px; padding: 48px;
+            box-shadow: var(--shadow-float); border: 1px solid rgba(0,0,0,0.03);
+            position: relative; overflow: hidden; transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .bento-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-3d); border-color: rgba(37, 99, 235, 0.1); }
+        
+        .col-12 { grid-column: span 12; } .col-8 { grid-column: span 8; } .col-4 { grid-column: span 4; } .col-6 { grid-column: span 6; }
+        @media (max-width: 900px) { .col-8, .col-4, .col-6 { grid-column: span 12; } .bento-card { padding: 32px; } }
+
+        .icon-circle { width: 56px; height: 56px; background: #EFF6FF; color: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 24px; }
+        .bento-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: var(--text-dark); letter-spacing: -0.5px; }
+        .bento-card p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* === MOCKUPS 3D INTERNOS === */
+        .wpp-3d {
+            background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 20px; padding: 24px; margin-top: 32px;
+            transform: perspective(800px) rotateY(-5deg) rotateX(5deg);
+            box-shadow: 20px 20px 40px rgba(16, 185, 129, 0.1); transition: 0.5s;
+            position: relative; overflow: hidden;
+        }
+        .bento-card:hover .wpp-3d { transform: perspective(800px) rotateY(0) rotateX(0); }
+        .wpp-3d::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--whatsapp); }
+
+        /* === MANIFESTO CLEAN === */
+        .manifesto { text-align: center; padding: 120px 0; max-width: 900px; margin: 0 auto; }
+        .manifesto h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 30px; letter-spacing: -1px; }
+        .manifesto p { font-size: 1.3rem; color: var(--text-muted); line-height: 1.8; }
+
+        /* === WHATSAPP CTA === */
+        .cta-bottom {
+            background: var(--text-dark); color: #fff; padding: 80px 24px; text-align: center;
+            border-radius: 40px; margin: 40px 0 100px; position: relative; overflow: hidden;
+        }
+        .cta-bottom h2 { font-size: 3rem; font-weight: 800; margin-bottom: 24px; letter-spacing: -1px; }
+        .btn-large {
+            display: inline-block; background: var(--surface-white); color: var(--text-dark);
+            padding: 20px 48px; border-radius: 100px; font-weight: 700; font-size: 1.1rem;
+            text-decoration: none; transition: 0.3s; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn-large:hover { transform: scale(1.05); background: var(--primary); color: #fff; box-shadow: 0 20px 40px var(--primary-glow); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-background">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">DevCraft<span>.</span></div>
+        <a href="https://wa.me/5551995924891" class="nav-btn" target="_blank">Falar com Consultor</a>
+    </nav>
+
+    <div class="container">
+        
+        <section class="hero reveal">
+            <h1>O fim da <br><span class="hero-gradient">Escravidão Digital.</span></h1>
+            <p>Você gerencia a cozinha e assume os riscos. Eles levam 30% do seu lucro e escondem os seus clientes. A DevCraft desenvolve a <strong>sua plataforma proprietária</strong> de alta conversão. Taxa zero. Gestão absoluta.</p>
+            
+            <div class="hero-image-wrapper">
+                <div class="dash-mockup">
+                    <div class="dash-sidebar">
+                        <div style="width: 80%; height: 20px; background: #CBD5E1; border-radius: 4px; margin-bottom: 40px;"></div>
+                        <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 4px; margin-bottom: 15px;"></div>
+                        <div style="width: 80%; height: 10px; background: #E2E8F0; border-radius: 4px; margin-bottom: 15px;"></div>
+                        <div style="width: 90%; height: 10px; background: #E2E8F0; border-radius: 4px; margin-bottom: 15px;"></div>
+                    </div>
+                    <div class="dash-main">
+                        <div class="dash-header"></div>
+                        <div class="dash-cards">
+                            <div class="dash-card-mini"></div>
+                            <div class="dash-card-mini" style="background: #EFF6FF; border-color: #BFDBFE;"></div>
+                            <div class="dash-card-mini"></div>
+                        </div>
+                        <div style="flex: 1; background: #F8FAFC; border-radius: 16px; border: 1px solid #E2E8F0;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bento-grid">
+            
+            <div class="bento-card col-8 reveal">
+                <div class="icon-circle">🧠</div>
+                <h3>Engenharia Psicológica de Interface</h3>
+                <p>Nós não fazemos sites "bonitinhos". Criamos interfaces baseadas em neurociência. Cada botão, sombra e espaçamento é posicionado matematicamente para induzir o cliente a finalizar a compra. O cérebro humano é programável; nós estruturamos o seu sistema para converter cliques em dinheiro.</p>
+            </div>
+
+            <div class="bento-card col-4 reveal" style="display: flex; flex-direction: column; justify-content: center; text-align: center; background: var(--text-dark); color: #fff;">
+                <h3 style="font-size: 4.5rem; color: #fff; margin-bottom: 0;">0%</h3>
+                <p style="color: #94A3B8; font-size: 1.2rem;">de taxas por pedido.</p>
+                <p style="margin-top: 20px; color: #fff;">O lucro volta a ser 100% seu.</p>
+            </div>
+
+            <div class="bento-card col-6 reveal">
+                <div class="icon-circle">⚡</div>
+                <h3>Sincronização Firebase Realtime</h3>
+                <p>Bancos de dados convencionais exigem que o usuário aperte "atualizar" para ver onde está o pedido. Nós usamos WebSockets. Quando o entregador sai, o status muda instantaneamente na tela do seu cliente. Isso passa uma credibilidade imensa e reduz as chamadas no seu WhatsApp perguntando "cadê meu lanche?".</p>
+            </div>
+
+            <div class="bento-card col-6 reveal">
+                <div class="icon-circle">🛡️</div>
+                <h3>Blindagem Cloud Computing</h3>
+                <p>O pesadelo de todo dono de delivery é o sistema travar na sexta-feira à noite. Sua plataforma viverá em uma infraestrutura *Edge Serverless*. Se um servidor cair, outros mil assumem a carga em milissegundos. Seus concorrentes vão cair; a sua loja vai continuar vendendo.</p>
+            </div>
+
+            <div class="bento-card col-12 reveal">
+                <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h3>O Pedido Direto no WhatsApp</h3>
+                        <p>Chega de perder tempo tentando decifrar o que o cliente quer. O cliente navega no seu cardápio de luxo e nosso motor processa todas as escolhas, regras e adicionais. Ao finalizar, nosso sistema entrega no seu WhatsApp um resumo cirúrgico. Limpo, rápido e sem erros.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <div class="wpp-3d">
+                            <p style="font-family: monospace; font-size: 0.9rem; color: #065F46; line-height: 1.6;">
+                                <strong>🟢 NOVO PEDIDO #8842</strong><br><br>
+                                👤 Cliente: Carlos Almeida<br>
+                                📍 Rua das Acácias, 450<br><br>
+                                🍔 2x Smash Duplo<br>
+                                &nbsp;&nbsp;↳ Sem cebola<br>
+                                🥤 1x Coca-Cola 2L<br><br>
+                                💳 Pagamento: PIX<br>
+                                <strong>💰 Total: R$ 84,50</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="manifesto reveal">
+            <h2>Não é um site. É independência.</h2>
+            <p>
+                A <strong>DevCraft</strong> acredita que todo negócio local merece ter a mesma infraestrutura que as gigantes de tecnologia. Ao construir a sua plataforma conosco, você deixa de ser um inquilino pagando aluguel nos aplicativos de entrega e passa a ser o dono do seu próprio castelo digital. Controle de dados, controle de estoque, controle de lucro.
+            </p>
+        </section>
+
+        <section class="cta-bottom reveal">
+            <h2>Onde a sua empresa estará amanhã?</h2>
+            <p style="color: #94A3B8; font-size: 1.2rem; margin-bottom: 20px;">A decisão é puramente matemática.</p>
+            <a href="https://wa.me/5551995924891?text=Olá%20Júnior,%20vi%20o%20site%20da%20DevCraft.%20Quero%20uma%20plataforma%20Premium%20para%20o%20meu%20negócio." class="btn-large" target="_blank">Reivindicar Minha Empresa</a>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Efeito de Revelação Suave (Scroll)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Efeito de Tilt 3D nos Cartões (Elegante e sutil)
+            document.querySelectorAll('.bento-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const tiltX = ((y - centerY) / centerY) * -2; // Rotação bem suave
+                    const tiltY = ((x - centerX) / centerX) * 2;
+                    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-5px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+                    card.style.transition = 'all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
